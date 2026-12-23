@@ -155,19 +155,22 @@
     const isAndroid = /Android/i.test(ua);
     const isIOS = /iPhone|iPad|iPod/i.test(ua) ||
                   (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    // Catches phones even when the browser is in "Desktop site" mode.
+    const isTouchPhone = navigator.maxTouchPoints > 0 &&
+                         window.matchMedia("(pointer: coarse)").matches;
 
-    if (isAndroid) {
+    if (isIOS) {
+      // iPhone/iPad: the whatsapp:// link opens the app (Safari may ask "Open in WhatsApp?").
+      window.location.href = "whatsapp://send";
+      return;
+    }
+    if (isAndroid || isTouchPhone) {
       // Android: an intent link opens the installed WhatsApp app directly.
       // If WhatsApp isn't installed, Android opens the Play Store page instead.
       window.location.href =
         "intent://send#Intent;scheme=whatsapp;" +
         "S.browser_fallback_url=" + encodeURIComponent("https://play.google.com/store/apps/details?id=com.whatsapp") +
         ";end";
-      return;
-    }
-    if (isIOS) {
-      // iPhone/iPad: the whatsapp:// link opens the app (Safari may ask "Open in WhatsApp?").
-      window.location.href = "whatsapp://send";
       return;
     }
 
