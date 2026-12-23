@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Hey 🙂</title>
+<style>
+  :root {
+    --bg: #f4f6f8;
+    --card: #ffffff;
+    --ink: #22303c;
+    --soft: #5f6b78;
+    --accent: #3d5a80;
+    --accent-dark: #2f4766;
+    --wa: #25d366;
+    --line: #e1e6ec;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    min-height: 100vh;
+  }
+  .card {
+    background: var(--card);
+    width: 100%;
+    max-width: 420px;
+    border-radius: 24px;
+    box-shadow: 0 12px 40px rgba(34, 48, 60, 0.08);
+    padding: 36px 28px 28px;
+  }
+  .page { display: none; text-align: center; animation: fade .5s ease; }
+  .page.active { display: block; }
+  @keyframes fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  .emoji { font-size: 52px; margin-bottom: 14px; line-height: 1; }
+  h1 { font-size: 28px; margin-bottom: 14px; font-weight: 700; }
+  h2 { font-size: 22px; margin-bottom: 14px; font-weight: 700; line-height: 1.35; }
+  p { font-size: 16px; line-height: 1.65; color: var(--soft); margin-bottom: 12px; }
+  p.strong { color: var(--ink); font-weight: 600; }
+
+  .btn {
+    display: block;
+    width: 100%;
+    border: none;
+    border-radius: 14px;
+    padding: 15px 18px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 12px;
+    text-decoration: none;
+    transition: transform .12s ease, background .2s ease;
+    font-family: inherit;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn-main { background: var(--accent); color: #fff; }
+  .btn-main:hover { background: var(--accent-dark); }
+  .btn-soft { background: #fff; color: var(--ink); border: 1.5px solid var(--line); }
+  .btn-soft:hover { background: #f1f4f7; }
+  .btn-wa { background: var(--wa); color: #fff; }
+  .btn-wa:hover { background: #1fb457; }
+  .btn-link { background: none; color: var(--soft); font-weight: 500; font-size: 14px; }
+
+  .dots { display: flex; justify-content: center; gap: 8px; margin-top: 26px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line); transition: all .3s; }
+  .dot.on { background: var(--accent); width: 22px; border-radius: 4px; }
+
+</style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- PAGE 1 -->
+  <section class="page active" data-page="0">
+    <div class="emoji">👋</div>
+    <h1>Hey Boss,</h1>
+    <p>I hope you're doing well.</p>
+    <button class="btn btn-main" onclick="go(1)">Continue</button>
+  </section>
+
+  <!-- PAGE 2 -->
+  <section class="page" data-page="1">
+    <p class="strong">There's something I've been wanting to tell you, and I'd rather be honest than keep it to myself.</p>
+    <p>Before you continue, I want you to know one important thing: whatever I share here won't change the respect and friendship I have for you.</p>
+    <button class="btn btn-main" onclick="go(2)">Continue</button>
+    <button class="btn btn-link" onclick="go(0)">← Back</button>
+  </section>
+
+  <!-- PAGE 3 -->
+  <section class="page" data-page="2">
+    <div class="emoji">☕</div>
+    <p>I've genuinely enjoyed the times we've talked and hung out, and somewhere along the way, I developed feelings for you.</p>
+    <p>I'd really love to take you out—nothing complicated, just the two of us grabbing coffee or dinner, having a nice conversation, and getting to know each other better.</p>
+    <h2>Would you like to go on a date with me?</h2>
+    <button class="btn btn-main" onclick="go(3)">Continue</button>
+    <button class="btn btn-link" onclick="go(1)">← Back</button>
+  </section>
+
+  <!-- PAGE 4 -->
+  <section class="page" data-page="3">
+    <div class="emoji">🤍</div>
+    <h2>One more thing...</h2>
+    <p>I genuinely respect whatever you feel or decide. You don't have to feel the same way, and you don't need to worry about hurting my feelings. Your comfort and honesty matter most to me.</p>
+    <button class="btn btn-main" onclick="go(4)">Continue</button>
+    <button class="btn btn-link" onclick="go(2)">← Back</button>
+  </section>
+
+  <!-- PAGE 5 -->
+  <section class="page" data-page="4">
+    <div class="emoji">💭</div>
+    <h2>So, what do you think?</h2>
+    <p>Whatever your answer is, I'd love to hear what you genuinely feel.</p>
+    <button class="btn btn-main" onclick="answer('yes')">I'd love to!</button>
+    <button class="btn btn-soft" onclick="answer('friends')">Let's stay friends</button>
+    <button class="btn btn-link" onclick="go(3)">← Back</button>
+  </section>
+
+  <!-- PAGE 6 -->
+  <section class="page" data-page="5">
+    <div class="emoji">💬</div>
+    <h2>Thank you for reading this!</h2>
+    <p>Since this page isn't connected to my inbox, please send your answer to me on WhatsApp so I actually get to see it—and feel free to share whatever is on your mind.</p>
+    <a class="btn btn-wa" href="https://api.whatsapp.com/send" target="_blank" rel="noopener">Open WhatsApp</a>
+    <button class="btn btn-link" onclick="go(4)">← Change my answer</button>
+  </section>
+
+  <div class="dots">
+    <div class="dot on"></div><div class="dot"></div><div class="dot"></div>
+    <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+  </div>
+</div>
+
+<script>
+  function go(n) {
+    document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", +p.dataset.page === n));
+    document.querySelectorAll(".dot").forEach((d, i) => d.classList.toggle("on", i === n));
+    window.scrollTo(0, 0);
+  }
+
+  // Both answers lead to the last page; she replies on WhatsApp herself.
+  function answer(type) { go(5); }
+</script>
+</body>
+</html>
