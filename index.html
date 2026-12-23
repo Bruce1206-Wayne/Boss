@@ -148,33 +148,19 @@
   // Both answers lead to the last page; she replies on WhatsApp herself.
   function answer(type) { go(5); }
 
-  // Open the WhatsApp app on every device.
-  function openWhatsApp(e) {
-    e.preventDefault();
-    const ua = navigator.userAgent || "";
-    const isAndroid = /Android/i.test(ua);
-    const isIOS = /iPhone|iPad|iPod/i.test(ua) ||
-                  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-    // Catches phones even when the browser is in "Desktop site" mode.
-    const isTouchPhone = navigator.maxTouchPoints > 0 &&
-                         window.matchMedia("(pointer: coarse)").matches;
+  // Phones: a plain tap on WhatsApp's official wa.me link. Android and iPhone hand
+  // this link straight to the installed WhatsApp app, which then asks her to pick a chat.
+  const ua = navigator.userAgent || "";
+  const isPhone = /Android|iPhone|iPad|iPod/i.test(ua) ||
+                  (navigator.maxTouchPoints > 0 && window.matchMedia("(pointer: coarse)").matches);
+  const PHONE_LINK = "https://wa.me/?text=" + encodeURIComponent("Hey");
+  if (isPhone) document.querySelector(".btn-wa").href = PHONE_LINK;
 
-    if (isIOS) {
-      // iPhone/iPad: the whatsapp:// link opens the app (Safari may ask "Open in WhatsApp?").
-      window.location.href = "whatsapp://send";
-      return;
-    }
-    if (isAndroid || isTouchPhone) {
-      // Android: an intent link opens the installed WhatsApp app directly.
-      // If WhatsApp isn't installed, Android opens the Play Store page instead.
-      window.location.href =
-        "intent://send#Intent;scheme=whatsapp;" +
-        "S.browser_fallback_url=" + encodeURIComponent("https://play.google.com/store/apps/details?id=com.whatsapp") +
-        ";end";
-      return;
-    }
+  function openWhatsApp(e) {
+    if (isPhone) return; // let the tap follow the wa.me link normally
 
     // Laptop/desktop: try the WhatsApp app; if it isn't installed, open WhatsApp Web.
+    e.preventDefault();
     let left = false;
     const onHide = () => { if (document.hidden) left = true; };
     document.addEventListener("visibilitychange", onHide);
