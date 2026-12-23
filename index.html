@@ -9,8 +9,8 @@
   :root {
     --bg: #f4f6f8;
     --card: #ffffff;
-    --ink: #22303c;
-    --soft: #5f6b78;
+    --ink: #0f171e;
+    --soft: #26313b;
     --accent: #3d5a80;
     --accent-dark: #2f4766;
     --wa: #25d366;
@@ -127,8 +127,8 @@
   <section class="page" data-page="5">
     <div class="emoji">💬</div>
     <h2>Thank you for reading this!</h2>
-    <p>Since this page isn't connected to my inbox, please send your answer to me on WhatsApp so I actually get to see it—and feel free to share whatever is on your mind.</p>
-    <a class="btn btn-wa" href="https://api.whatsapp.com/send" target="_blank" rel="noopener">Open WhatsApp</a>
+    <p class="strong">Since this page isn't connected to my inbox, please send your answer to me on WhatsApp so I actually get to see it—and feel free to share whatever is on your mind.</p>
+    <a class="btn btn-wa" href="whatsapp://send" onclick="openWhatsApp(event)">Open WhatsApp</a>
     <button class="btn btn-link" onclick="go(4)">← Change my answer</button>
   </section>
 
@@ -147,6 +147,21 @@
 
   // Both answers lead to the last page; she replies on WhatsApp herself.
   function answer(type) { go(5); }
+
+  // Try the WhatsApp app first; if it isn't installed, fall back to WhatsApp in the browser.
+  function openWhatsApp(e) {
+    e.preventDefault();
+    let left = false;
+    const onHide = () => { if (document.hidden) left = true; };
+    document.addEventListener("visibilitychange", onHide);
+    window.addEventListener("blur", onHide);
+    window.location.href = "whatsapp://send";
+    setTimeout(() => {
+      document.removeEventListener("visibilitychange", onHide);
+      window.removeEventListener("blur", onHide);
+      if (!left && !document.hidden) window.location.href = "https://web.whatsapp.com/";
+    }, 1800);
+  }
 </script>
 </body>
 </html>
