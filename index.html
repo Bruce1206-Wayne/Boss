@@ -148,9 +148,30 @@
   // Both answers lead to the last page; she replies on WhatsApp herself.
   function answer(type) { go(5); }
 
-  // Try the WhatsApp app first; if it isn't installed, fall back to WhatsApp in the browser.
+  // Open the WhatsApp app on every device.
   function openWhatsApp(e) {
     e.preventDefault();
+    const ua = navigator.userAgent || "";
+    const isAndroid = /Android/i.test(ua);
+    const isIOS = /iPhone|iPad|iPod/i.test(ua) ||
+                  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+    if (isAndroid) {
+      // Android: an intent link opens the installed WhatsApp app directly.
+      // If WhatsApp isn't installed, Android opens the Play Store page instead.
+      window.location.href =
+        "intent://send#Intent;scheme=whatsapp;" +
+        "S.browser_fallback_url=" + encodeURIComponent("https://play.google.com/store/apps/details?id=com.whatsapp") +
+        ";end";
+      return;
+    }
+    if (isIOS) {
+      // iPhone/iPad: the whatsapp:// link opens the app (Safari may ask "Open in WhatsApp?").
+      window.location.href = "whatsapp://send";
+      return;
+    }
+
+    // Laptop/desktop: try the WhatsApp app; if it isn't installed, open WhatsApp Web.
     let left = false;
     const onHide = () => { if (document.hidden) left = true; };
     document.addEventListener("visibilitychange", onHide);
