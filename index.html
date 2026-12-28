@@ -127,10 +127,8 @@
   <!-- PAGE 6 -->
   <section class="page" data-page="5">
     <div class="emoji">💬</div>
-    <h2 id="thanks">Thank you for your answer! ❤️</h2>
-    <p class="strong">Just so you know, selecting this option doesn't send me a notification, so I won't know your answer unless you message me on WhatsApp.
-
-I'd really love to hear from you, so feel free to send me a message and share whatever is on your mind. 😊</p>
+    <h2 id="thanks"></h2>
+    <div id="message"></div>
     <a class="btn btn-wa" href="whatsapp://send" onclick="openWhatsApp(event)">Open WhatsApp</a>
     <button class="btn btn-link" onclick="go(4)">← Change my answer</button>
   </section>
@@ -148,11 +146,33 @@ I'd really love to hear from you, so feel free to send me a message and share wh
     window.scrollTo(0, 0);
   }
 
-  // Both answers lead to the last page; she replies on WhatsApp herself.
+  // Both answers lead to the last page, each with its own message.
+  const MESSAGES = {
+    friends: {
+      title: "Thank you for being honest with me. ❤️",
+      lines: [
+        "I genuinely appreciate you sharing how you feel. Please don't feel bad about your answer. I meant what I said about valuing our friendship, and that doesn't change.",
+        "Just so you know, selecting this option doesn't send me a notification, so please send me a message on WhatsApp to let me know your answer.",
+        "Whatever you feel, I appreciate your honesty, and I hope things can continue to feel comfortable between us. 😊"
+      ]
+    },
+    yes: {
+      title: "Thank you for your answer! ❤️",
+      lines: [
+        "Just so you know, selecting this option doesn't send me a notification, so I won't know your answer unless you message me on WhatsApp.",
+        "I'd really love to hear from you, so feel free to send me a message and share whatever is on your mind. 😊"
+      ]
+    }
+  };
+
   function answer(type) {
-    document.getElementById("thanks").textContent = type === "friends"
-      ? "Thank you for reading this and being honest with me—I truly appreciate it, and I'm glad we can keep our friendship."
-      : "Thank you for reading this!";
+    document.getElementById("thanks").textContent = MESSAGES[type].title;
+    document.getElementById("message").replaceChildren(...MESSAGES[type].lines.map(text => {
+      const p = document.createElement("p");
+      p.className = "strong";
+      p.textContent = text;
+      return p;
+    }));
     go(5);
   }
 
