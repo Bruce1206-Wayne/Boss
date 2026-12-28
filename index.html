@@ -98,7 +98,7 @@
   <section class="page" data-page="2">
     <div class="emoji">☕</div>
     <p>I've genuinely enjoyed the times we've talked and hung out, and somewhere along the way, I developed feelings for you.</p>
-    <p>I'd really love to take you out—nothing complicated, just the two of us grabbing coffee or dinner, having a nice conversation, and getting to know each other better.</p>
+    <p>I'd really love to take you out—nothing complicated, just two of us grabbing coffee or dinner, having a nice conversation, and getting to know each other better.</p>
     <h2>Would you like to go on a date with me?</h2>
     <button class="btn btn-main" onclick="go(3)">Continue</button>
     <button class="btn btn-link" onclick="go(1)">← Back</button>
@@ -108,7 +108,7 @@
   <section class="page" data-page="3">
     <div class="emoji">🤍</div>
     <h2>One more thing...</h2>
-    <p>I genuinely respect whatever you feel or decide. You don't have to feel the same way, and you don't need to worry about hurting my feelings. Your comfort and honesty matter most to me.</p>
+    <p>I genuinely respect whatever you feel or decide. I'd never want to hurt your feelings or make things uncomfortable—you don't have to feel the same way, and you don't need to worry about hurting mine either. Your comfort and honesty matter most to me.</p>
     <button class="btn btn-main" onclick="go(4)">Continue</button>
     <button class="btn btn-link" onclick="go(2)">← Back</button>
   </section>
@@ -126,7 +126,7 @@
   <!-- PAGE 6 -->
   <section class="page" data-page="5">
     <div class="emoji">💬</div>
-    <h2>Thank you for reading this!</h2>
+    <h2 id="thanks">Thank you for reading this!</h2>
     <p class="strong">Since this page isn't connected to my inbox, please send your answer to me on WhatsApp so I actually get to see it—and feel free to share whatever is on your mind.</p>
     <a class="btn btn-wa" href="whatsapp://send" onclick="openWhatsApp(event)">Open WhatsApp</a>
     <button class="btn btn-link" onclick="go(4)">← Change my answer</button>
@@ -146,7 +146,12 @@
   }
 
   // Both answers lead to the last page; she replies on WhatsApp herself.
-  function answer(type) { go(5); }
+  function answer(type) {
+    document.getElementById("thanks").textContent = type === "friends"
+      ? "Thank you for reading this and being honest with me—I truly appreciate it, and I'm glad we can keep our friendship."
+      : "Thank you for reading this!";
+    go(5);
+  }
 
   // Phones: a plain tap on WhatsApp's official wa.me link. Android and iPhone hand
   // this link straight to the installed WhatsApp app, which then asks her to pick a chat.
